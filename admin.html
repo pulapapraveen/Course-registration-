@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Admin Panel</h2>
+<a href="/logout" class="btn btn-danger">Logout</a>
+
+<form method="POST">
+<input class="form-control" name="name" placeholder="Course Name"><br>
+<input class="form-control" type="number" name="seats" placeholder="Seats"><br>
+<button class="btn btn-success">Add Course</button>
+</form>
+
+<h3>Courses</h3>
+<ul>
+{% for c in courses %}
+<li>{{ c.name }} (Seats: {{ c.seats }})</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

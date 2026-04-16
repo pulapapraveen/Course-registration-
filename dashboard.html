@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Student Dashboard</h2>
+<a href="/logout" class="btn btn-danger">Logout</a>
+
+<h3>Courses</h3>
+<table class="table">
+<tr><th>Name</th><th>Seats</th><th>Action</th></tr>
+
+{% for c in courses %}
+<tr>
+<td>{{ c.name }}</td>
+<td>{{ c.seats }}</td>
+<td><a href="/register_course/{{c.id}}" class="btn btn-primary">Register</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Your Registrations</h3>
+<ul>
+{% for r in regs %}
+<li>Course {{ r.course_id }} - {{ r.status }}
+<a href="/drop/{{r.course_id}}" class="btn btn-sm btn-warning">Drop</a>
+</li>
+{% endfor %}
+</ul>
+
+{% endblock %}
